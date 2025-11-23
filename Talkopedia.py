@@ -20,7 +20,7 @@ def wishMe():
     else:
         speak("Good evening.")
 
-    greeting = "I am WikiVoice, your voice assistant. To search anything from Wikipedia, say the keyword followed by the word Wikipedia."
+    greeting = "I am Talkopedia, your voice assistant. To search anything from Wikipedia, say the keyword followed by the word Wikipedia."
     print(greeting)
     speak(greeting)
 
@@ -78,9 +78,9 @@ while True:
 
             if 'yes copy' in copy_query:
                 try:
-                    with open("wiki_summary.txt", "a", encoding='utf-8') as ww:
+                    with open("Talk_file.txt", "a", encoding='utf-8') as ww:
                         ww.write(last_result + "\n\n")
-                    speak("The summary has been written to the wiki summary file successfully.")
+                    speak("The summary has been written to the Talk file successfully.")
                 except Exception as e:
                     speak("I encountered an error while trying to write the summary to the file. Please check file permissions.")
                     print("File writing error: " + str(e) + ".")
