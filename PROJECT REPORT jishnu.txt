@@ -1,0 +1,203 @@
+PROJECT REPORT
+
+Talkopedia: An AI-Based Voice Assistant
+
+Submitted by: Jishnu Kumar Bhagat
+
+Roll Number: 25BCE10386
+
+Department: Computer Science Core
+
+
+SYNOPSIS :-
+
+This project is a small Python program that lets a user search Wikipedia by speaking instead of typing. The program listens through the microphone, converts the speech to text, sends that text as a query to Wikipedia, and then reads the result aloud using text‑to‑speech. The summary that is read out can also be written into a text file for later use. The main idea is to make getting basic information easier for people who want hands‑free access, including users who find typing difficult or uncomfortable.
+
+
+Introduction
+
+1.1 Motivation
+
+Most people search for information by typing into a search bar and reading the results on a screen. This is not always convenient, for example:
+
+Users who have difficulty using a keyboard or mouse.
+
+Situations where hands are busy (cooking, repairing something, etc.).
+
+People who prefer listening instead of reading text on a small display.
+
+A simple voice‑based assistant can reduce these problems by taking spoken input and giving spoken output.
+
+1.2 Goals
+
+The main goals of this project are:
+
+Build a small tool that can search Wikipedia using voice commands.
+
+Convert speech to text and text back to speech in a reliable way.
+
+Allow users to save useful answers into a file.
+
+Handle common errors (no page, unclear speech, etc.) without crashing.
+
+
+2. System Requirements
+
+2.1 Hardware
+
+Computer or laptop that can run Python 3.
+
+Working microphone for input.
+
+Speakers or headphones for audio output.
+
+Basic CPU and RAM (any normal modern system is enough).
+
+2.2 Software
+
+Operating system: Windows, Linux or macOS.
+
+Python version: 3.x.
+
+Python libraries:
+
+pyttsx3 (text‑to‑speech)
+
+speech_recognition (speech‑to‑text)
+
+wikipedia (to get summaries from Wikipedia)
+
+3. IMPLEMENTATION DETAILS
+
+Python is used because it has ready‑made libraries for speech and web access, which keeps the code shorter and easier to understand.
+
+3.1 Libraries 
+
+pyttsx3 : Used to convert plain text into spoken audio. It runs offline and works with system voices.
+
+speech_recognition : Handles audio recording from the microphone and sends it to an online service (Google Web Speech API) to get the recognized text.
+
+wikipedia : Simplifies calls to Wikipedia. It can fetch article summaries directly by topic name.
+
+3.2 Important Functions and Logic
+
+a) Text‑to‑Speech (speak)
+
+The program first creates a speech engine object using SAPI5 on Windows and chooses a default voice. The speak() function then takes any string and passes it to this engine to be spoken. This means that in the rest of the code, only speak("some text") is needed to read something aloud.
+
+b) Greeting Function (wishMe)
+
+This function checks the current hour from the system clock using the datetime module. Depending on the value:
+
+Morning hours → “Good morning.”
+
+Afternoon hours → “Good afternoon.”
+
+Evening hours → “Good evening.”
+
+After greeting, the function also explains briefly how to use the assistant (for example, say the topic followed by the word “Wikipedia”).
+
+c) Listening for Commands (takecommand)
+
+This is the part that listens to the user:
+
+A recognizer object is created from speech_recognition.
+
+The microphone is opened and used as the audio source.
+
+The pause_threshold is set so that short pauses in speech do not stop the recording too early.
+
+The program listens to the user, captures audio, and then tries to recognize it using Google’s service with language='en-IN' (suitable for Indian English, but can be changed).
+
+If something goes wrong (for example, noise, no internet, unclear speech), the function prints a message like “Please say that again...” and returns "None" so the main loop can continue safely.
+
+d) Storing Summaries in a File
+
+When a Wikipedia search is successful, the summary text is stored in a variable. The user is asked if they want to save it. If they say yes, the program:
+
+Opens wiki_summary.txt in append mode ("a") so that older entries are not deleted.
+
+Uses encoding='utf-8' to avoid issues with special characters.
+
+Writes the summary and some blank lines for readability.
+
+If there is any problem opening or writing to the file, the program catches the error and reports it instead of crashing.
+
+
+4. Program Flow
+
+The simplified flow of the program is:
+
+	Import libraries and set up the speech engine.
+
+	Call wishMe() to greet the user and show instructions.
+
+	Enter an infinite loop:
+
+		Call takecommand() to get the user’s voice as text.
+
+		If the text contains the word “wikipedia”, remove that word and use the rest as the topic.
+
+		Ask Wikipedia for a short summary of that topic.
+
+	If a summary is received:
+
+		Print it on the screen.
+		
+		Read it out loud using speak().
+
+		Ask the user whether it should be saved in the file.
+
+	If the topic is not found or another error happens, inform the user in simple language.
+
+	Allow the user to say something like “terminate” to stop the assistant.
+
+5. RESULTS AND ANALYSIS
+
+The code was tried with different kinds of queries to see how it behaves.
+
+Test 1: Normal Search and Save
+
+Example command: “Solar system Wikipedia”
+
+The assistant correctly removed the word “Wikipedia” and searched for “Solar system”.
+
+A short description of the solar system was read out and then saved to the text file when the user confirmed.
+
+Test 2: Normal Search Without Saving
+
+Example command: “Water pollution Wikipedia”
+
+The program fetched the summary and spoke it.
+
+When the user refused to save, the text file remained unchanged.
+
+This shows that saving is optional and controlled by the user.
+
+Test 3: Very Short or Unclear Topic
+
+Example command: “Ram Wikipedia”
+
+Because this word can point to many different pages, Wikipedia throws an ambiguity‑related error.
+
+The try–except in the code caught this situation, and the assistant gave a general error message instead of stopping with a traceback.
+
+Test 4: Topic With No Exact Page
+
+Example command: “Climate rules in Mars Wikipedia” (a phrase that may not match an exact page name)
+
+In such cases, the library can raise a “page not found” type of error.
+
+The program then tells the user that no matching page could be located and suggests trying different words.
+
+From these tests, it was seen that:
+
+The assistant can handle basic searches reliably.
+
+The “copy to file” feature gives the user full control over what gets stored.
+
+Common problems like unclear speech or missing pages do not crash the program.
+
+6. Conclusion 
+
+This mini‑project shows how Python can be used to build a simple, voice‑based interface on top of Wikipedia. By combining speech recognition, text‑to‑speech, and basic file handling, the program allows users to get quick spoken summaries without typing. While it is a small prototype, the idea can be extended with more features like support for more languages, a graphical interface, or integration with other websites. Overall, the project meets its basic goals of hands‑free searching, spoken responses, and optional saving of information.
